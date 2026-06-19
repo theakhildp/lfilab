@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  lfilab:
+    build: .
+    ports:
+      - "9091:80"
+    restart: unless-stopped
+    depends_on:
+      - rfi-host
+    networks:
+      - lfinet
+
+  rfi-host:
+    build: ./rfi-host
+    restart: unless-stopped
+    networks:
+      - lfinet
+
+networks:
+  lfinet:
+    driver: bridge

