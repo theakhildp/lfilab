@@ -1,17 +1,15 @@
 # LFI/RFI Lab
 
-Self-contained PHP/Apache Docker lab with 8 file inclusion and directory traversal challenges.
+- Self-contained PHP/Apache Docker lab with 8 file inclusion and directory traversal challenges.
 
 ## Quick Start
-
-This lab now has two services (the main app + an RFI payload host for Challenge 5), so use `docker-compose`:
-
+- Clone the repo
+- This lab now has two services (the main app + an RFI payload host for Challenge 5), so use `docker-compose`. Run the below command inside the repo:
 ```bash
-docker-compose up --build
+docker compose up --build
 # → http://localhost:9091
 ```
-
-`docker run` alone will only start the main app — Challenge 5 needs the bundled `rfi-host` container too.
+    - `docker run` alone will only start the main app — Challenge 5 needs the bundled `rfi-host` container too.
 
 ---
 
@@ -28,9 +26,10 @@ docker-compose up --build
 | 7 | Log Poisoning via LFI       | Log Poisoning                | Hard       |
 | 8 | data:// & php://input       | PHP Wrappers                 | Hard       |
 
-Each challenge has an in-app hint. Submit the flag you find in the UI to track progress and unlock writeups.
+- Each challenge has an in-app hint. Submit the flag you find in the UI to track progress and unlock writeups.
 
-**Note on file discovery:** target filenames are intentionally not always given outright —
+**Note on file discovery:** 
+Target filenames are intentionally not always given outright —
 this mirrors real LFI testing where you fuzz, read leaked source, or parse error messages
 to find what to target, rather than being told. See `wordlists/lfi-targets.txt` for a
 starter fuzz list, and check each challenge's hint for the specific discovery technique
